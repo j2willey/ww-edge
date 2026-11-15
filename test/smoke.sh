@@ -23,9 +23,9 @@ fail=0
 check camporeeconductor.com "v1 landing"
 check composer.camporeeconductor.com "v1 composer"
 check collator.camporeeconductor.com "v1 collator"
-check demo.camporeeconductor.com "v1 demo-collator"
-check collator-demo.camporeeconductor.com "v1 demo-collator"
-check composer-demo.camporeeconductor.com "v1 demo-composer"
+check demo.camporeeconductor.com "v2 demo hub"
+check collator-demo.camporeeconductor.com "v2 collator"
+check composer-demo.camporeeconductor.com "v2 composer"
 check v2.camporeeconductor.com "v2 composer"
 # An unknown hostname must not reach any app.
 code=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "nope.example.com:$HTTPS_PORT:127.0.0.1" "https://nope.example.com:$HTTPS_PORT/" || true)

@@ -17,3 +17,9 @@
 :3010 {
 	respond "v2 composer"
 }
+:3030 {
+	respond "v2 collator"
+}
+:8080 {
+	respond "v2 demo hub"
+}
