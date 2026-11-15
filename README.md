@@ -60,7 +60,7 @@ Let's Encrypt certificate for it automatically (port 80 must stay open for that)
 3. Run `test/smoke.sh` after adding a stub alias and a `check` line for the new host, commit, and on the droplet:
 
    ```sh
-   cd ~/ws/ww-edge && git pull
+   cd ~/ww/ww-edge && git pull
    docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
    ```
 
@@ -68,9 +68,13 @@ Let's Encrypt certificate for it automatically (port 80 must stay open for that)
 
 ## On the droplet
 
+Everything the droplet runs lives under `~/ww` (WilleyWranch): `~/ww/ww-edge`, `~/ww/composer-v2`,
+`~/ww/camporee-conductor` (v1). `~/ws` is a symlink to `~/ww` **only for v1**: v1's containers bind-mount their code
+from `~/ws/camporee-conductor/...`, so removing the symlink breaks v1 at its next restart. Remove it when v1 retires.
+
 ```sh
 ssh conductor
-cd ~/ws/ww-edge
+cd ~/ww/ww-edge
 cp .env.example .env          # once; COMPOSE_FILE adds compose.v1.yaml while v1 runs
 docker compose up -d          # start (or apply a compose.yaml change)
 docker compose logs -f caddy  # watch requests and errors
@@ -82,12 +86,12 @@ docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile   # after a
 v1's Caddy (`camporee-caddy`, in v1's compose project) holds ports 80 and 443 until this is done. The sites are
 unreachable for a few seconds between steps 2 and 3.
 
-1. `cd ~/ws/ww-edge && cp .env.example .env && docker compose pull`
-2. `cd ~/ws/camporee-conductor && docker compose stop caddy`
-3. `cd ~/ws/ww-edge && docker compose up -d`
+1. `cd ~/ww/ww-edge && cp .env.example .env && docker compose pull`
+2. `cd ~/ww/camporee-conductor && docker compose stop caddy`
+3. `cd ~/ww/ww-edge && docker compose up -d`
 4. Check every hostname (below).
 
-**Roll back:** `cd ~/ws/ww-edge && docker compose down`, then `cd ~/ws/camporee-conductor && docker compose start caddy`.
+**Roll back:** `cd ~/ww/ww-edge && docker compose down`, then `cd ~/ww/camporee-conductor && docker compose start caddy`.
 
 Afterwards, never `docker compose up` all of v1's project without naming services: that would start v1's Caddy
 again, and it would fail on the busy ports. Name the services, e.g. `docker compose up -d composer collator`.
