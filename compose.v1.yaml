@@ -1,0 +1,13 @@
+# Until Camporee Conductor v1 retires: Caddy also joins v1's network, where v1's containers (and today's
+# composer-v2) live. Used on the droplet through COMPOSE_FILE in .env (see .env.example). Delete this file,
+# and the COMPOSE_FILE line, once nothing on v1's network is served any more.
+services:
+  caddy:
+    networks:
+      - edge
+      - camporee-v1
+
+networks:
+  camporee-v1:
+    external: true
+    name: camporee-conductor_default

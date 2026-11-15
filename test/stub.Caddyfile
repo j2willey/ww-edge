@@ -1,0 +1,19 @@
+# Stand-in upstreams for the smoke test: each port answers with the name of the app it stands for.
+:3000 {
+	respond "v1 collator"
+}
+:3001 {
+	respond "v1 composer"
+}
+:3002 {
+	respond "v1 landing"
+}
+:3003 {
+	respond "v1 demo-collator"
+}
+:3004 {
+	respond "v1 demo-composer"
+}
+:3010 {
+	respond "v2 composer"
+}

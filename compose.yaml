@@ -1,0 +1,31 @@
+# ww-edge: the droplet's front door (WilleyWranch edge). One Caddy listens on 80 and 443 and forwards each
+# request, by its hostname, to an app's container on the shared `edge` network. Apps publish no ports.
+# See README.md.
+name: ww-edge
+
+services:
+  caddy:
+    container_name: ww-edge-caddy
+    image: caddy:2.11.3-alpine
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      # Mount the folder, not the Caddyfile: a single-file mount pins the file's inode, so after a git pull
+      # the container would keep reading the old file.
+      - ./caddy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge
+    mem_limit: 128m
+    restart: unless-stopped
+
+networks:
+  # A fixed name, so every app's compose file can join it as an external network called `edge`.
+  edge:
+    name: ${EDGE_NETWORK:-edge}
+
+volumes:
+  caddy_data:
+  caddy_config:

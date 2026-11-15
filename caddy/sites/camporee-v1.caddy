@@ -1,0 +1,40 @@
+# Camporee Conductor v1 (repo camporee-conductor), copied unchanged from its caddy/Caddyfile at 4360d25.
+# Reached over v1's network (compose.v1.yaml). Remove each block as its v1 container retires.
+
+camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy landing:3002
+}
+
+composer.camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy composer:3001
+}
+
+collator.camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy collator:3000 {
+		flush_interval -1
+	}
+}
+
+demo.camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy demo-collator:3003 {
+		flush_interval -1
+	}
+}
+
+collator-demo.camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy demo-collator:3003 {
+		flush_interval -1
+	}
+}
+
+composer-demo.camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy demo-composer:3004 {
+		flush_interval -1
+	}
+}

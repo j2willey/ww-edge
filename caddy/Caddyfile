@@ -1,0 +1,12 @@
+# ww-edge Caddyfile. Each app's sites live in their own file in sites/. After any change:
+#   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+# (a hot reload: no restart, no dropped requests; a bad file is refused and the old config keeps running).
+
+# Cloudflare sits in front of every site (proxied, SSL mode Full), so Caddy's own certificates only need to
+# encrypt the Cloudflare -> droplet hop. `(cloudflare_origin)` is the TLS setting for such sites. A site whose
+# domain is NOT proxied by Cloudflare leaves it out and Caddy fetches a real Let's Encrypt certificate.
+(cloudflare_origin) {
+	tls internal
+}
+
+import sites/*.caddy

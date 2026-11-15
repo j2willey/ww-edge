@@ -1,0 +1,10 @@
+# Smoke test only (test/smoke.sh): one stub answers for every upstream name the sites use.
+# Paths are relative to the repo root (the first compose file's folder), not to test/.
+services:
+  stub:
+    image: caddy:2.11.3-alpine
+    volumes:
+      - ./test/stub.Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      edge:
+        aliases: [landing, composer, collator, demo-collator, demo-composer, composer-v2]

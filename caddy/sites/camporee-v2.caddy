@@ -1,0 +1,7 @@
+# Camporee Conductor v2 (repo camporee-conductor-v2). Today's Composer v2 runs as compose project
+# `composer-v2` on v1's network; it moves to `edge` with the v2 demo deploy.
+
+v2.camporeeconductor.com {
+	import cloudflare_origin
+	reverse_proxy composer-v2:3010
+}
