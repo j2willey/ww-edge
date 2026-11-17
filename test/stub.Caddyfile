@@ -1,5 +1,8 @@
 # Stand-in upstreams for the smoke test: each port answers with the name of the app it stands for.
 :3000 {
+	# v1 collator and Elephant Exchange share this port; tell them apart by the Host the request was sent for.
+	@ee host elephantexchange.app
+	respond @ee "elephant exchange"
 	respond "v1 collator"
 }
 :3001 {

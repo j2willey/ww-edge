@@ -1,0 +1,27 @@
+# Elephant Exchange v2 (repo elephant-exchange-v2): compose.prod.yaml there runs the app as the container
+# `elephant-exchange` on the `edge` network. Socket.IO's websockets pass through reverse_proxy as they are.
+
+elephantexchange.app {
+	import cloudflare_origin
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	# Generous enough for a phone photo; the app sets its own, tighter limits.
+	request_body {
+		max_size 20MB
+	}
+
+	reverse_proxy elephant-exchange:3000
+}
+
+www.elephantexchange.app {
+	import cloudflare_origin
+	redir https://elephantexchange.app{uri} permanent
+}

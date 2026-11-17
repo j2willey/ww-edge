@@ -27,6 +27,9 @@ check demo.camporeeconductor.com "v2 demo hub"
 check collator-demo.camporeeconductor.com "v2 collator"
 check composer-demo.camporeeconductor.com "v2 composer"
 check v2.camporeeconductor.com "v2 composer"
+check elephantexchange.app "elephant exchange"
+code=$(curl -sk -o /dev/null -w '%{http_code} %{redirect_url}' --resolve "www.elephantexchange.app:$HTTPS_PORT:127.0.0.1" "https://www.elephantexchange.app:$HTTPS_PORT/x?y=1" || true)
+if [ "$code" = "301 https://elephantexchange.app/x?y=1" ]; then echo "ok   www.elephantexchange.app redirects"; else echo "FAIL www.elephantexchange.app: got '$code'"; fail=1; fi
 # An unknown hostname must not reach any app.
 code=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "nope.example.com:$HTTPS_PORT:127.0.0.1" "https://nope.example.com:$HTTPS_PORT/" || true)
 if [ "$code" = "200" ]; then echo "FAIL unknown host answered 200"; fail=1; else echo "ok   unknown host refused ($code)"; fi

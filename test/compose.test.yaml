@@ -7,4 +7,4 @@ services:
       - ./test/stub.Caddyfile:/etc/caddy/Caddyfile:ro
     networks:
       edge:
-        aliases: [landing, composer, collator, composer-demo, collator-demo, demo-hub]
+        aliases: [landing, composer, collator, composer-demo, collator-demo, demo-hub, elephant-exchange]
