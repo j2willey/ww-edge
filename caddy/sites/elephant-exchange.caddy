@@ -20,6 +20,27 @@ elephantexchange.app {
 	}
 
 	reverse_proxy elephant-exchange:3000
+
+	# When Caddy can't reach the app (a deploy, a restart, a resize): a friendly page rather than a bare error.
+	# Only errors Caddy makes itself land here; the app's own error responses pass through untouched.
+	# 503, not 502: Cloudflare passes an origin's 503 page through, but may swap a 502 for its own.
+	handle_errors 502 503 504 {
+		header Retry-After 30
+		header Cache-Control no-store
+		# The app's calls and its live connection get a short JSON answer; they retry by themselves.
+		@api path /api/* /socket.io/*
+		handle @api {
+			header Content-Type application/json
+			respond `{"error":"Elephant Exchange is restarting; try again in a minute"}` 503
+		}
+		handle {
+			root * /etc/caddy/pages
+			rewrite * /elephant-exchange-back-soon.html
+			file_server {
+				status 503
+			}
+		}
+	}
 }
 
 www.elephantexchange.app {

@@ -33,4 +33,11 @@ if [ "$code" = "301 https://elephantexchange.app/x?y=1" ]; then echo "ok   www.e
 # An unknown hostname must not reach any app.
 code=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "nope.example.com:$HTTPS_PORT:127.0.0.1" "https://nope.example.com:$HTTPS_PORT/" || true)
 if [ "$code" = "200" ]; then echo "FAIL unknown host answered 200"; fail=1; else echo "ok   unknown host refused ($code)"; fi
+
+# Elephant Exchange down (its container unreachable): the back-soon page for pages, a JSON 503 for the app's calls.
+dc stop stub >/dev/null 2>&1
+got=$(curl -sk -w ' %{http_code}' --resolve "elephantexchange.app:$HTTPS_PORT:127.0.0.1" "https://elephantexchange.app:$HTTPS_PORT/games/abc" || true)
+case "$got" in *"Back in a minute"*" 503") echo "ok   elephantexchange.app down -> back-soon page (503)";; *) echo "FAIL elephantexchange.app down: got '${got: -80}'"; fail=1;; esac
+got=$(curl -sk -w ' %{http_code} %{content_type}' --resolve "elephantexchange.app:$HTTPS_PORT:127.0.0.1" "https://elephantexchange.app:$HTTPS_PORT/api/health" || true)
+case "$got" in *'"error"'*" 503 application/json"*) echo "ok   elephantexchange.app/api down -> JSON 503";; *) echo "FAIL elephantexchange.app/api down: got '$got'"; fail=1;; esac
 exit $fail
